@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サイネージ管理画面</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* (管理画面用簡易CSSは省略) */
+        body { font-family: 'Noto Sans JP', sans-serif; padding: 20px; background-color: #f0f0f5; }
+        .container { max-width: 800px; margin: auto; background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { border-bottom: 2px solid #ccc; padding-bottom: 10px; margin-bottom: 20px; }
+        label { display: block; font-weight: bold; margin-top: 15px; margin-bottom: 5px; }
+        input[type="text"], textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; box-sizing: border-box; }
+        textarea { height: 100px; resize: vertical; }
+        button { background-color: #007aff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 18px; margin-top: 20px; }
+        button:hover { background-color: #0056b3; }
+        .result-message { margin-top: 20px; padding: 10px; border-radius: 5px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>育英祭 サイネージ情報編集</h1>
+        <form id="edit-form">
+            <h2>📣 お知らせ機能 (即時反映)</h2>
+            <label for="announcement">メインお知らせ</label>
+            <textarea id="announcement" name="announcement">現在、中庭で軽音楽部のライブが始まります！</textarea>
+            
+            <label for="message">お偉いさんからのメッセージ</label>
+            <input type="text" id="message" name="message" value="育英祭へようこそ！思い出に残る一日を。">
+
+            <h2>🚆 運行状況</h2>
+            <label for="trainStatus">京王相模原線 運行状況 (手動)</label>
+            <input type="text" id="trainStatus" name="trainStatus" value="京王相模原線：平常運転">
+            
+            <p style="margin-top: 20px; font-size: 0.9em; color: gray;">
+                ※模擬店の広告、QRコードURLはFirebaseのコンソールから直接編集してください。
+            </p>
+
+            <button type="submit">全情報を更新してサイネージに反映</button>
+        </form>
+        <div id="result" class="result-message"></div>
+    </div>
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    
+    <script>
+      const firebaseConfig = {
+        // YOUR_FIREBASE_CONFIG
+      };
+      firebase.initializeApp(firebaseConfig);
+      const dbRef = firebase.database().ref('/signageData'); 
+    </script>
+    
+    <script src="admin.js"></script>
+</body>
+</html>

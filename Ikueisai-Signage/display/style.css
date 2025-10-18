@@ -1,0 +1,181 @@
+:root {
+    --primary-font: 'Noto Sans JP', sans-serif;
+    --background-color: #f7f7f7; /* 明るい背景 */
+    --panel-color: #ffffff;      /* パネルの色 */
+    --text-color: #1c1c1e;       /* Appleのダークグレー */
+    --accent-color: #007aff;     /* Appleブルーを参考 */
+    --border-radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--primary-font);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    height: 100vh;
+    padding: 30px; /* 全体の余白 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    display: grid;
+    grid-template-areas:
+        "header sidebar"
+        "main sidebar";
+    grid-template-columns: 3fr 1fr; /* メイン:サイドバー = 3:1 */
+    grid-template-rows: auto 1fr;
+    width: 100%;
+    max-width: 1920px; /* PCモニターサイズに合わせる */
+    height: calc(100vh - 60px);
+    gap: 30px;
+}
+
+/* --- パネル共通スタイル --- */
+.info-panel {
+    background-color: var(--panel-color);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* 控えめなシャドウで浮遊感を演出 */
+    transition: all 0.3s ease;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+/* --- ヘッダーとメッセージ --- */
+.header {
+    grid-area: header;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2.5rem;
+    color: var(--text-color);
+}
+
+.message-area {
+    padding: 10px 20px;
+    background-color: var(--accent-color);
+    color: white;
+    border-radius: var(--border-radius);
+    font-size: 1.4rem;
+    font-weight: 400;
+}
+
+/* --- メインコンテンツ --- */
+.main-content {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.announcement-train-area {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    padding: 0; /* 子要素が info-block でパネルになる */
+    box-shadow: none; /* 親のシャドウを消す */
+}
+
+.info-block {
+    padding: 30px;
+    background-color: var(--panel-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); /* さらに控えめ */
+}
+
+.announcement-text {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.train-status {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--accent-color);
+}
+
+.status-area {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.status-item {
+    border-left: 5px solid var(--accent-color);
+    padding-left: 20px;
+}
+
+.status-label {
+    display: block;
+    font-size: 0.9rem;
+    color: #6d6d6e; /* グレー */
+    margin-bottom: 5px;
+}
+
+.status-value {
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+
+/* --- サイドバー（広告・QR） --- */
+.sidebar {
+    grid-area: sidebar;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.ad-panel {
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 3px solid transparent; /* 広告のアクセントカラーをJavaScriptで設定 */
+}
+
+.ad-label {
+    font-weight: 300;
+    color: #8e8e93;
+    margin-bottom: 10px;
+}
+
+#ad-name {
+    font-size: 3rem;
+    margin-bottom: 5px;
+}
+
+.ad-catchphrase {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--text-color);
+}
+
+.qr-panel {
+    text-align: center;
+}
+
+.qr-code-image {
+    width: 80%;
+    height: auto;
+    border-radius: var(--border-radius);
+    margin: 15px auto;
+    display: block;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}

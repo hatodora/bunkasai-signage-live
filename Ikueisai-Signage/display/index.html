@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>育英祭 デジタル情報</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">育英祭 デジタル情報</h1>
+            <div id="main-message" class="message-area"></div>
+        </header>
+
+        <main class="main-content">
+            <section class="info-panel announcement-train-area">
+                <div class="info-block announcement-block">
+                    <h2>お知らせ</h2>
+                    <p id="announcement-text" class="announcement-text"></p>
+                </div>
+                <div class="info-block train-block">
+                    <h2>京王相模原線 運行状況</h2>
+                    <p id="train-status" class="train-status"></p>
+                </div>
+            </section>
+
+            <section class="info-panel status-area">
+                <div class="status-item">
+                    <span class="status-label">🚨 緊急事態</span>
+                    <p id="status-emergency" class="status-value"></p>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">💼 落とし物情報</span>
+                    <p id="status-lostandfound" class="status-value"></p>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">🚶 混雑状況</span>
+                    <p id="status-crowd" class="status-value"></p>
+                </div>
+            </section>
+        </main>
+
+        <aside class="sidebar">
+            <div id="ad-panel" class="info-panel ad-panel">
+                <p class="ad-label">模擬店おすすめ</p>
+                <h3 id="ad-name"></h3>
+                <p id="ad-catchphrase" class="ad-catchphrase"></p>
+            </div>
+
+            <div class="info-panel qr-panel">
+                <h3>模擬店投票アンケート</h3>
+                <img id="qr-image" class="qr-code-image" src="" alt="投票QRコード">
+                <p>スマートフォンでスキャン！</p>
+            </div>
+        </aside>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    
+    <script>
+      const firebaseConfig = {
+        // 🚨 Firebaseコンソールから取得した情報をここに貼り付けます 🚨
+        apiKey: "AIzaSyCC3y2RqmnDyUOEp0fP3L78ucwrtCTC6Hk", 
+        authDomain: "bunkasai-task-system.firebaseapp.com",
+        databaseURL: "https://bunkasai-task-system-default-rtdb.firebaseio.com",
+        projectId: "bunkasai-task-system",
+        storageBucket: "bunkasai-task-system.firebasestorage.app",
+        messagingSenderId: "919831201875",
+        appId: "1:919831201875:web:8e5d5c7d5b93a51c5f1ea6"
+      };
+      firebase.initializeApp(firebaseConfig);
+      const dbRef = firebase.database().ref('/signageData'); 
+      
+      // index.htmlのみ: 既存APIのURLもここで定義します
+      const STATUS_API_URL = 'YOUR_EXISTING_SYSTEM_API_URL/status'; 
+    </script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
